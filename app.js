@@ -4,14 +4,15 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/mensagem', (req, res)=>{
+app.post('/soma', (req, res)=>{
     try {
-        const {dados} = req.body;
-        console.log(dados);
-        if (isNaN(dados.idade) || !isNaN(dados.nome) || !isNaN(dados.time)){
+        const {numeros} = req.body;
+        console.log(numeros);
+        if (isNaN(numeros.n1) ||isNaN(numeros.n2) ||isNaN(numeros.n3) || numeros===null ){
             res.status(400).send("Valores ou dados incorretos")
         }
-        res.status(201).json(`Olá ${dados.nome}, você tem ${dados.idade} e torce para o ${dados.time}, que timão`)
+        const soma = n1+n2+n3;
+        res.status(201).json(`Olá,a soma dos números ${n1}, ${n2} e ${n3} é ${soma}`)
     } catch (error) {
         console.error(error)
         res.status(500).send("Erro ao enviar o método")
